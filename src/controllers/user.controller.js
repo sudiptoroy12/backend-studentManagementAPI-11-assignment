@@ -80,8 +80,8 @@ export const loginUser = async (req, res) => {
 
 
 export const getLoggedInUser = async (token) => {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    console.log(decoded);
+    const decoded = jwt.verify(token.split(" ")[1], process.env.JWT_SECRET);
+    console.log("Decoded token:",   decoded);
     const userId = decoded.userId;
     const user = await User.findById(userId);
     return user;

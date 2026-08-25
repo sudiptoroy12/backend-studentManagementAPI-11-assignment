@@ -1,4 +1,5 @@
 import Student from "../models/student.model.js"
+import { getLoggedInUser } from "./user.controller.js"
 
 export const createStudent = async(req, res) => {
     try {
@@ -10,12 +11,16 @@ export const createStudent = async(req, res) => {
                 message: "Please provide all required fields",
             })
         }
+        const author = await getLoggedInUser(req.headers.authorization)
+        console.log(author)
+
         const newStudent = await Student.create({
             name,
             email,
             phone,
             age,
             course,
+            userId: author._id
         })
 
         res.status(201).json({
